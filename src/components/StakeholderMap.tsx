@@ -121,11 +121,11 @@ export function StakeholderMap({ isActive, setIsActive }: StakeholderMapProps) {
   }, []);
 
   return (
-    <div className="relative w-full h-full flex items-center justify-center">
+    <div className="relative w-full min-w-[800px] md:min-w-0 h-full flex items-center justify-center">
       {/* Central Airport Button - Glassy Style */}
       <div className="relative z-30">
         <motion.button
-          className="relative backdrop-blur-xl bg-white/10 border border-white/20 shadow-2xl shadow-pink-500/20 rounded-[42px] px-8 py-6 cursor-pointer transition-all duration-300 hover:bg-white/20 hover:border-pink-400 hover:shadow-pink-500/40"
+          className="relative backdrop-blur-xl bg-white/10 border border-white/20 shadow-2xl shadow-pink-500/20 rounded-[42px] px-6 py-4 md:px-8 md:py-6 cursor-pointer transition-all duration-300 hover:bg-white/20 hover:border-pink-400 hover:shadow-pink-500/40"
           onClick={() => setIsActive(!isActive)}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
@@ -136,7 +136,7 @@ export function StakeholderMap({ isActive, setIsActive }: StakeholderMapProps) {
           {/* Inner glow */}
           <div className="absolute inset-0 rounded-[42px] shadow-inner shadow-white/10 pointer-events-none" />
           
-          <span className="relative text-2xl font-semibold text-white drop-shadow-lg tracking-tight">
+          <span className="relative text-xl md:text-2xl font-semibold text-white drop-shadow-lg tracking-tight">
             Airport
           </span>
         </motion.button>
@@ -148,11 +148,9 @@ export function StakeholderMap({ isActive, setIsActive }: StakeholderMapProps) {
           <>
             {/* Direct Involvement Ring (Inner) - Cream */}
             <motion.div
-              className="absolute rounded-full pointer-events-none z-10"
+              className="absolute rounded-full pointer-events-none z-10 left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] md:w-[400px] md:h-[400px]"
               style={{
-                width: '400px',
-                height: '400px',
-                border: '2px solid rgba(255, 245, 220, 0.4)', // Cream
+                border: '2px solid rgba(255, 245, 220, 0.4)',
                 boxShadow: '0 0 40px rgba(255, 245, 220, 0.2)'
               }}
               initial={{ opacity: 0, scale: 0 }}
@@ -161,18 +159,16 @@ export function StakeholderMap({ isActive, setIsActive }: StakeholderMapProps) {
               transition={{ duration: 1.2, ease: "easeOut" }}
             >
               {/* Label for Direct Involvement */}
-              <div className="absolute -top-8 left-1/2 -translate-x-1/2 text-amber-100/30 font-bold text-lg tracking-wide">
+              <div className="absolute -top-8 left-1/2 -translate-x-1/2 text-amber-100/30 font-bold text-sm md:text-lg tracking-wide">
                 Direct involvement
               </div>
             </motion.div>
 
             {/* Indirect Involvement Ring (Outer) */}
             <motion.div
-              className="absolute rounded-full pointer-events-none z-10"
+              className="absolute rounded-full pointer-events-none z-10 left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] md:w-[800px] md:h-[800px]"
               style={{
-                width: '800px',
-                height: '800px',
-                border: '2px solid rgba(236, 72, 153, 0.3)', // Pink
+                border: '2px solid rgba(236, 72, 153, 0.3)',
                 boxShadow: '0 0 40px rgba(236, 72, 153, 0.15)'
               }}
               initial={{ opacity: 0, scale: 0 }}
@@ -181,13 +177,13 @@ export function StakeholderMap({ isActive, setIsActive }: StakeholderMapProps) {
               transition={{ duration: 1.2, ease: "easeOut", delay: 0.15 }}
             >
               {/* Label for Indirect Involvement */}
-              <div className="absolute -top-12 left-1/2 -translate-x-1/2 text-pink-400/30 font-bold text-lg tracking-wide">
+              <div className="absolute -top-12 left-1/2 -translate-x-1/2 text-pink-400/30 font-bold text-sm md:text-lg tracking-wide">
                 Indirect involvement
               </div>
             </motion.div>
 
             {/* Stakeholders - Fixed positions with subtle floating */}
-            <div className="absolute z-20 pointer-events-none">
+            <div className="absolute z-20 pointer-events-none left-1/2 top-1/2 scale-[0.65] md:scale-100 origin-center">
               {stakeholders.map((stakeholder) => {
                 // Calculate fixed anchor position
                 const anchorX = Math.cos(stakeholder.angle) * stakeholder.radius;
@@ -201,10 +197,6 @@ export function StakeholderMap({ isActive, setIsActive }: StakeholderMapProps) {
                   <motion.div
                     key={stakeholder.id}
                     className="absolute pointer-events-auto"
-                    style={{
-                      left: '50%',
-                      top: '50%',
-                    }}
                     initial={{
                       x: 0,
                       y: 0,
@@ -237,7 +229,7 @@ export function StakeholderMap({ isActive, setIsActive }: StakeholderMapProps) {
                   >
                     {/* Stakeholder label with subtle floating micro-movement */}
                     <motion.div
-                      className={`px-5 py-3 rounded-full shadow-xl whitespace-nowrap text-base font-medium backdrop-blur-md border transition-all duration-300 cursor-pointer ${
+                      className={`px-3 py-2 md:px-5 md:py-3 rounded-full shadow-xl whitespace-nowrap text-sm md:text-base font-medium backdrop-blur-md border transition-all duration-300 cursor-pointer ${
                         stakeholder.zone === 'direct'
                           ? 'bg-amber-50/15 text-amber-50 border-amber-200/40 shadow-amber-200/20 hover:border-amber-200/60 hover:shadow-amber-200/40'
                           : 'bg-pink-500/15 text-pink-100 border-pink-400/30 shadow-pink-500/20 hover:border-pink-400 hover:shadow-pink-400/40'

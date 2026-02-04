@@ -141,7 +141,7 @@ export function ResearchContext() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="relative w-full min-h-[900px] flex items-center justify-center"
+          className="relative w-full min-h-[900px] flex items-center justify-center overflow-x-auto md:overflow-x-visible"
         >
           <StakeholderMap 
             isActive={isStakeholderMapActive} 
@@ -172,21 +172,15 @@ export function ResearchContext() {
             style={{ aspectRatio: '16/9' }}
           />
           
-          {/* Research Question Overlay - appears on hover */}
+          {/* Research Question Overlay - visible on mobile, appears on hover on desktop */}
           <div className="absolute inset-0 z-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-out px-8">
             <div className="text-center max-w-3xl">
-              <motion.div
-                initial={{ y: 20, opacity: 0 }}
-                whileHover={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.5 }}
-              >
-                <h3 className="text-3xl md:text-4xl font-semibold mb-6 text-[#ec4899]">
-                  Research question
-                </h3>
-                <p className="text-xl md:text-2xl text-white leading-relaxed drop-shadow-lg">
-                  How can scenario planning be integrated with persona building to develop future-oriented personas for examining future airport services in commercial aviation?
-                </p>
-              </motion.div>
+              <h3 className="text-2xl md:text-3xl lg:text-4xl font-semibold mb-4 md:mb-6 text-[#ec4899]">
+                Research question
+              </h3>
+              <p className="text-lg md:text-xl lg:text-2xl text-white leading-relaxed drop-shadow-lg">
+                How can scenario planning be integrated with persona building to develop future-oriented personas for examining future airport services in commercial aviation?
+              </p>
             </div>
           </div>
         </motion.div>

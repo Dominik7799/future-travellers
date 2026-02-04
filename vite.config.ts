@@ -17,6 +17,7 @@
         'next-themes@0.4.6': 'next-themes',
         'lucide-react@0.487.0': 'lucide-react',
         'input-otp@1.4.2': 'input-otp',
+        'figma:asset/dea701166a1d87b70e24819e5808d35b742dbb2e.png': path.resolve(__dirname, './src/assets/dea701166a1d87b70e24819e5808d35b742dbb2e.png'),
         'figma:asset/a13bc04e836467f16438692f87a087213e8795d8.png': path.resolve(__dirname, './src/assets/a13bc04e836467f16438692f87a087213e8795d8.png'),
         'figma:asset/6599b560c5c529b96ce91e1ec9db51b7e6386199.png': path.resolve(__dirname, './src/assets/6599b560c5c529b96ce91e1ec9db51b7e6386199.png'),
         'figma:asset/2d74d4dfa355b79ab1cf5e53b11950751264c252.png': path.resolve(__dirname, './src/assets/2d74d4dfa355b79ab1cf5e53b11950751264c252.png'),

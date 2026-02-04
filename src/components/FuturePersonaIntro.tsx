@@ -3,6 +3,7 @@
 import { motion } from 'motion/react'
 import { X, Equal } from 'lucide-react'
 import exampleImage from 'figma:asset/6599b560c5c529b96ce91e1ec9db51b7e6386199.png'
+import mobileImage from 'figma:asset/dea701166a1d87b70e24819e5808d35b742dbb2e.png'
 
 export function FuturePersonaIntro() {
   return (
@@ -29,10 +30,17 @@ export function FuturePersonaIntro() {
               className="relative group h-full"
             >
               <div className="relative rounded-2xl overflow-hidden h-full min-h-[500px]">
+                {/* Mobile Image - visible only on small screens */}
+                <img
+                  src={mobileImage}
+                  alt="Future Persona - Person in futuristic environment"
+                  className="md:hidden w-full h-full object-cover object-center rounded-2xl shadow-2xl transition-transform duration-[6000ms] ease-out group-hover:scale-110"
+                />
+                {/* Desktop Image - visible only on medium screens and up */}
                 <img
                   src={exampleImage}
                   alt="Future Persona - Person in futuristic environment"
-                  className="w-full h-full object-cover object-left rounded-2xl shadow-2xl transition-transform duration-[6000ms] ease-out group-hover:scale-110"
+                  className="hidden md:block w-full h-full object-cover object-left rounded-2xl shadow-2xl transition-transform duration-[6000ms] ease-out group-hover:scale-110"
                 />
                 {/* Image overlay on hover */}
                 <div className="absolute inset-0 bg-gradient-to-t from-pink-900/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
@@ -171,6 +179,11 @@ export function FuturePersonaIntro() {
               <X className="w-12 h-12 text-white/40" strokeWidth={2.5} />
             </div>
 
+            {/* Multiply Symbol - Mobile (Vertical) */}
+            <div className="flex lg:hidden items-center justify-center">
+              <X className="w-12 h-12 text-white/40" strokeWidth={2.5} />
+            </div>
+
             {/* Panel 2: Persona Creation */}
             <motion.div
               initial={{ opacity: 0, y: 50 }}
@@ -219,6 +232,11 @@ export function FuturePersonaIntro() {
 
             {/* Equal Symbol */}
             <div className="hidden lg:flex items-center justify-center self-center">
+              <Equal className="w-12 h-12 text-white/40" strokeWidth={2.5} />
+            </div>
+
+            {/* Equal Symbol - Mobile (Vertical) */}
+            <div className="flex lg:hidden items-center justify-center">
               <Equal className="w-12 h-12 text-white/40" strokeWidth={2.5} />
             </div>
 
